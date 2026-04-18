@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shalom - Cart</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+    <style>
+        .cart-layout {
+            display: flex;
+            gap: 3rem;
+            margin-top: 2rem;
+            align-items: flex-start;
+        }
+
+        @media (max-width: 900px) {
+            .cart-layout {
+                flex-direction: column;
+            }
+        }
+
+        .cart-items {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: var(--surface);
+            border: 1px solid var(--surface-border);
+            border-radius: 16px;
+            align-items: center;
+        }
+
+        .cart-item img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .qty-btn {
+            background: var(--surface-light);
+            border: none;
+            color: white;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+        }
+
+        .order-summary {
+            width: 350px;
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid var(--surface-border);
+            position: sticky;
+            top: 100px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            color: var(--text-muted);
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--surface-border);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="brand"
+            style="font-family: 'Syne', sans-serif; font-size: 1.8rem; letter-spacing: -1px; text-transform: uppercase;">
+            <i class="ri-vip-diamond-fill" style="color: var(--primary);"></i> Shalom
+        </div>
+        <div class="nav-links">
+            <a href="store.html" style="font-weight: 400; color: var(--text-muted);"><i class="ri-arrow-left-line"></i>
+                Continue Shopping</a>
+        </div>
+    </nav>
+
+    <div class="main-content" style="max-width: 1200px; margin: 0 auto;">
+        <header class="page-header" style="margin-bottom: 1rem;">
+            <h1>Your <span class="gradient-text">Cart</span></h1>
+        </header>
+
+        <div class="cart-layout">
+            <div class="cart-items" id="cart-list">
+                <!-- Dynamically rendered by app.js -->
+            </div>
+
+            <div class="order-summary">
+                <h3 style="margin-bottom: 1.5rem;">Order Summary</h3>
+                <div class="summary-row"><span>Subtotal</span> <span id="cart-subtotal">$0.00</span></div>
+                <div class="summary-row"><span>Shipping</span> <span>Free</span></div>
+                <div class="summary-row"><span>Tax</span> <span id="cart-tax">$0.00</span></div>
+                <div class="summary-total"><span>Total</span> <span id="cart-total"
+                        style="color: var(--primary);">$0.00</span></div>
+                <a href="checkout.html" class="btn-solid" style="display: block; text-align: center; width: 100%;">
+                    <span>Proceed to Checkout</span> <i class="ri-arrow-right-line" style="vertical-align: middle;"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>

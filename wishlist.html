@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shalom - Wishlist</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="brand"
+            style="font-family: 'Syne', sans-serif; font-size: 1.8rem; letter-spacing: -1px; text-transform: uppercase;">
+            <i class="ri-vip-diamond-fill" style="color: var(--primary);"></i> Shalom
+        </div>
+        <div class="nav-links">
+            <a href="store.html" style="font-weight: 400; color: var(--text-muted);"><i class="ri-arrow-left-line"></i>
+                Back to Store</a>
+        </div>
+        <div class="nav-icons">
+            <a href="cart.html" class="icon-btn" title="Cart">
+                <i class="ri-shopping-bag-line"></i>
+                <span class="badge" id="cart-badge">0</span>
+            </a>
+            <a href="index.html" class="icon-btn" title="Profile"><i class="ri-user-line"></i></a>
+        </div>
+    </nav>
+
+    <div class="main-content" style="max-width: 1400px; margin: 0 auto;">
+        <header class="page-header">
+            <div>
+                <h1>Your <span class="gradient-text">Wishlist</span></h1>
+                <p>Items you've loved and saved for later.</p>
+            </div>
+        </header>
+
+        <div class="product-grid" id="wishlist-grid">
+            <!-- Product Cards will be injected by app.js -->
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

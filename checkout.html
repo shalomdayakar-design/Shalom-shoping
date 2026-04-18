@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shalom - Checkout</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+    <style>
+        .checkout-layout {
+            display: flex;
+            gap: 3rem;
+            margin-top: 2rem;
+            align-items: flex-start;
+        }
+
+        @media (max-width: 900px) {
+            .checkout-layout {
+                flex-direction: column;
+            }
+        }
+
+        .checkout-forms {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .form-section {
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid var(--surface-border);
+        }
+
+        .form-section h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--surface-border);
+            padding-bottom: 1rem;
+        }
+
+        .input-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        @media (max-width: 600px) {
+            .input-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: span 1;
+            }
+        }
+
+        .payment-methods {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .payment-method {
+            flex: 1;
+            min-width: 120px;
+            border: 1px solid var(--surface-border);
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            background: var(--surface-light);
+        }
+
+        .payment-method.active {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .payment-method i {
+            display: block;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .order-summary {
+            width: 350px;
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid var(--surface-border);
+            position: sticky;
+            top: 100px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            color: var(--text-muted);
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--surface-border);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="brand"
+            style="font-family: 'Syne', sans-serif; font-size: 1.8rem; letter-spacing: -1px; text-transform: uppercase;">
+            <i class="ri-vip-diamond-fill" style="color: var(--primary);"></i> Shalom
+        </div>
+        <div class="nav-links">
+            <span style="font-weight: 400; color: var(--text-muted);"><i class="ri-lock-line"></i> Secure
+                Checkout</span>
+        </div>
+    </nav>
+
+    <div class="main-content" style="max-width: 1200px; margin: 0 auto;">
+
+        <div class="checkout-layout">
+            <div class="checkout-forms">
+
+                <div class="form-section">
+                    <h2><i class="ri-map-pin-line" style="color: var(--primary); margin-right:0.5rem;"></i> Shipping
+                        Address</h2>
+                    <div class="input-grid">
+                        <div class="form-group"><label>First Name</label><input type="text" id="chk-fname"
+                                placeholder="John" required>
+                        </div>
+                        <div class="form-group"><label>Last Name</label><input type="text" id="chk-lname"
+                                placeholder="Doe" required>
+                        </div>
+                        <div class="form-group full-width"><label>Street Address</label><input type="text"
+                                id="chk-street" placeholder="123 Main St" required></div>
+                        <div class="form-group"><label>City</label><input type="text" id="chk-city"
+                                placeholder="New York" required>
+                        </div>
+                        <div class="form-group"><label>State/Province</label><input type="text" id="chk-state"
+                                placeholder="NY" required></div>
+                        <div class="form-group"><label>Zip/Postal Code</label><input type="text" id="chk-zip"
+                                placeholder="10001" required></div>
+                        <div class="form-group"><label>Country</label><input type="text" id="chk-country"
+                                placeholder="United States" required></div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2><i class="ri-bank-card-line" style="color: var(--primary); margin-right:0.5rem;"></i> Payment
+                        Method</h2>
+
+                    <div class="payment-methods" id="payment-methods">
+                        <div class="payment-method active"><i class="ri-bank-card-line"></i> Credit Card</div>
+                        <div class="payment-method"><i class="ri-paypal-fill" style="color: #00457C;"></i> PayPal</div>
+                        <div class="payment-method"><i class="ri-apple-fill" style="color: #fff;"></i> Apple Pay</div>
+                    </div>
+
+                    <div class="input-grid">
+                        <div class="form-group full-width"><label>Card Number</label><input type="text"
+                                placeholder="0000 0000 0000 0000"></div>
+                        <div class="form-group"><label>Expiry Date</label><input type="text" placeholder="MM/YY"></div>
+                        <div class="form-group"><label>CVV</label><input type="text" placeholder="123"></div>
+                        <div class="form-group full-width"><label>Name on Card</label><input type="text"
+                                placeholder="John Doe"></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="order-summary">
+                <h3 style="margin-bottom: 1.5rem;">Checkout Summary</h3>
+                <div class="summary-row"><span>Items (<span id="cart-item-count">0</span>)</span> <span
+                        id="checkout-subtotal">$0.00</span></div>
+                <div class="summary-row"><span>Shipping</span> <span>Free</span></div>
+                <div class="summary-row"><span>Tax</span> <span id="checkout-tax">$0.00</span></div>
+                <div class="summary-total"><span>Total</span> <span id="checkout-total"
+                        style="color: var(--primary);">$0.00</span></div>
+
+                <button type="button" id="place-order-btn" class="btn-solid" style="display: block; width: 100%;">
+                    <span>Place Order</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal Overlay -->
+    <div class="modal-overlay" id="success-modal" style="z-index: 10000;">
+        <div class="modal-content" style="text-align: center; padding: 4rem 2rem;">
+            <i class="ri-checkbox-circle-fill" style="font-size: 6rem; color: var(--success); margin-bottom: 1rem;"></i>
+            <h2 style="margin-bottom: 1rem; font-size: 2rem;">Order Placed Successfully!</h2>
+            <p style="color: var(--text-muted); margin-bottom: 2rem;">Your order #LUM-48924 has been processed. We will
+                email you the tracking details.</p>
+            <a href="store.html" class="btn-solid" style="display:inline-block;">Return to Store</a>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Payment selector visual logic
+        const methods = document.querySelectorAll('.payment-method');
+        methods.forEach(m => {
+            m.addEventListener('click', () => {
+                methods.forEach(x => x.classList.remove('active'));
+                m.classList.add('active');
+            });
+        });
+
+        // Place order button logic
+        const placeBtn = document.getElementById('place-order-btn');
+        const modal = document.getElementById('success-modal');
+
+        placeBtn.addEventListener('click', () => {
+            const originalText = placeBtn.querySelector('span').textContent;
+            placeBtn.innerHTML = '<i class="ri-loader-4-line ri-spin"></i> Processing...';
+            placeBtn.style.pointerEvents = 'none';
+
+            // Add basic spin animation dynamically if missing
+            if (!document.getElementById('spin-style')) {
+                const style = document.createElement('style');
+                style.id = 'spin-style';
+                style.textContent = `@keyframes rspin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } } .ri-spin { animation: rspin 1s infinite linear; }`;
+                document.head.appendChild(style);
+            }
+
+            setTimeout(() => {
+                modal.classList.add('active');
+            }, 2000);
+        });
+    </script>
+</body>
+
+</html>

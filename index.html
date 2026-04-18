@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shalom - E-Commerce Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="split-layout">
+        <!-- Showcase Section (Left/Top) -->
+        <div class="showcase">
+            <div class="showcase-content">
+                <a href="#" class="logo"
+                    style="font-family: 'Syne', sans-serif; font-size: 2.2rem; letter-spacing: -1px; text-transform: uppercase;">
+                    <i class="ri-vip-diamond-fill" style="color: var(--primary);"></i> Shalom
+                </a>
+                <div class="showcase-text">
+                    <h1>Discover Premium <br><span class="gradient-text">Lifestyle Products</span></h1>
+                    <p>Log in to access your curated selection, manage your orders, and explore exclusive drops.</p>
+                </div>
+            </div>
+            <div class="decorative-blob blob-1"></div>
+            <div class="decorative-blob blob-2"></div>
+        </div>
+
+        <!-- Auth Section (Right/Bottom) -->
+        <div class="auth-section">
+            <div class="auth-container">
+                <!-- Login View -->
+                <div class="auth-view active" id="view-login">
+                    <div class="auth-header">
+                        <h2>Welcome Back</h2>
+                        <p>Enter your details to access your account.</p>
+                    </div>
+
+                    <form class="auth-form" id="form-login">
+                        <div class="input-group">
+                            <input type="email" id="login-email" required>
+                            <label for="login-email">Email Address</label>
+                            <i class="ri-mail-line input-icon"></i>
+                        </div>
+
+                        <div class="input-group">
+                            <input type="password" id="login-password" required>
+                            <label for="login-password">Password</label>
+                            <i class="ri-lock-line input-icon"></i>
+                            <button type="button" class="toggle-password"><i class="ri-eye-line"></i></button>
+                        </div>
+
+                        <div class="form-options">
+                            <label class="remember-me">
+                                <input type="checkbox">
+                                <span>Remember me</span>
+                            </label>
+                            <a href="#" class="forgot-password">Forgot password?</a>
+                        </div>
+
+                        <button type="submit" class="btn-primary">
+                            <span>Sign In</span>
+                            <i class="ri-arrow-right-line"></i>
+                        </button>
+                    </form>
+
+                    <div class="auth-divider">
+                        <span>or continue with</span>
+                    </div>
+
+                    <div class="social-auth">
+                        <button class="btn-social"><i class="ri-google-fill"></i> Google</button>
+                        <button class="btn-social"><i class="ri-apple-fill"></i> Apple</button>
+                    </div>
+
+                    <p class="auth-footer">
+                        Don't have an account? <a href="#" class="auth-switch" data-target="view-register">Create
+                            one</a>
+                    </p>
+                </div>
+
+                <!-- Register View -->
+                <div class="auth-view" id="view-register">
+                    <div class="auth-header">
+                        <h2>Create Account</h2>
+                        <p>Join us to discover and shop the best products.</p>
+                    </div>
+
+                    <form class="auth-form" id="form-register">
+                        <div class="input-row">
+                            <div class="input-group">
+                                <input type="text" id="reg-fname" required>
+                                <label for="reg-fname">First Name</label>
+                            </div>
+                            <div class="input-group">
+                                <input type="text" id="reg-lname" required>
+                                <label for="reg-lname">Last Name</label>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <input type="email" id="reg-email" required>
+                            <label for="reg-email">Email Address</label>
+                            <i class="ri-mail-line input-icon"></i>
+                        </div>
+
+                        <div class="input-group">
+                            <input type="password" id="reg-password" required>
+                            <label for="reg-password">Password</label>
+                            <i class="ri-lock-line input-icon"></i>
+                            <button type="button" class="toggle-password"><i class="ri-eye-line"></i></button>
+                        </div>
+
+                        <div class="form-options" style="margin-bottom: 2rem;">
+                            <label class="remember-me">
+                                <input type="checkbox" id="reg-seller-checkbox">
+                                <span style="font-weight: 600; color: var(--primary);">Register as a Seller
+                                    Account</span>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn-primary">
+                            <span>Create Account</span>
+                            <i class="ri-arrow-right-line"></i>
+                        </button>
+                    </form>
+
+                    <div class="auth-divider">
+                        <span>or register with</span>
+                    </div>
+
+                    <div class="social-auth">
+                        <button class="btn-social"><i class="ri-google-fill"></i> Google</button>
+                        <button class="btn-social"><i class="ri-apple-fill"></i> Apple</button>
+                    </div>
+
+                    <p class="auth-footer">
+                        Already have an account? <a href="#" class="auth-switch" data-target="view-login">Log In</a>
+                    </p>
+                </div>
+
+                <!-- OTP View -->
+                <div class="auth-view" id="otp-view">
+                    <div class="form-header">
+                        <h2>Verify Your <span class="gradient-text">Account</span></h2>
+                        <p>Enter the 4-digit code sent to your <span id="otp-target-method"
+                                style="font-weight: 600;">email</span>.</p>
+                    </div>
+
+                    <form id="otp-form">
+                        <div class="otp-inputs">
+                            <input type="text" maxlength="1" class="otp-box">
+                            <input type="text" maxlength="1" class="otp-box">
+                            <input type="text" maxlength="1" class="otp-box">
+                            <input type="text" maxlength="1" class="otp-box">
+                        </div>
+
+                        <button type="submit" class="btn-solid" style="width: 100%; margin-top: 1rem;">Verify</button>
+
+                        <div class="form-footer" style="margin-top: 1.5rem; text-align: center;">
+                            <p>Didn't receive the code? <a href="#" id="resend-btn"
+                                    style="color: var(--primary);">Resend Code</a></p>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+        <script src="script.js"></script>
+</body>
+
+</html>

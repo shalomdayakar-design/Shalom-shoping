@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shalom - Seller Dashboard</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="brand"
+            style="font-family: 'Syne', sans-serif; font-size: 1.8rem; letter-spacing: -1px; text-transform: uppercase;">
+            <i class="ri-vip-diamond-fill" style="color: var(--primary);"></i> Shalom <span
+                style="font-weight: 300; margin-left: 0.5rem; color: var(--primary); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.2rem; letter-spacing: 0; text-transform: none;">Seller
+                Center</span>
+        </div>
+        <div class="nav-links">
+            <a href="store.html" style="font-weight: 400; color: var(--text-muted);"><i class="ri-store-line"></i> View
+                Store</a>
+        </div>
+        <div class="nav-icons">
+            <button class="icon-btn"><i class="ri-notification-3-line"></i></button>
+            <div
+                style="width: 32px; height: 32px; border-radius: 50%; background: var(--surface-border); display: flex; align-items: center; justify-content: center;">
+                <i class="ri-user-star-line"></i>
+            </div>
+        </div>
+    </nav>
+
+    <div class="layout-wrapper">
+        <aside class="sidebar">
+            <a href="#" class="sidebar-link"><i class="ri-dashboard-line"></i> Dashboard</a>
+            <a href="#" class="sidebar-link active" id="menu-products"><i class="ri-box-3-line"></i> Products</a>
+            <a href="#" class="sidebar-link" id="menu-orders"><i class="ri-file-list-3-line"></i> Orders</a>
+            <a href="#" class="sidebar-link" id="menu-analytics"><i class="ri-bar-chart-box-line"></i> Analytics</a>
+            <div style="flex: 1;"></div>
+            <a href="#" class="sidebar-link" id="menu-profile"><i class="ri-user-star-line"></i> Profile</a>
+            <a href="#" class="sidebar-link" id="menu-settings"><i class="ri-settings-4-line"></i> Settings</a>
+        </aside>
+
+        <main class="main-content">
+            <div id="section-products" class="seller-section active">
+                <header class="page-header">
+                    <div>
+                        <h1>Manage <span class="gradient-text">Products</span></h1>
+                        <p>Add new items, update inventory, and manage your store catalog.</p>
+                    </div>
+                    <div>
+                        <button class="btn-solid" id="add-product-btn"><i class="ri-add-line"></i> Upload
+                            Product</button>
+                    </div>
+                </header>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="product-table-body">
+                        <!-- Dynamic Render -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Orders Section -->
+            <div id="section-orders" class="seller-section" style="display: none;">
+                <header class="page-header">
+                    <div>
+                        <h1>Order <span class="gradient-text">History</span></h1>
+                        <p>Track customer purchases and fulfillment status.</p>
+                    </div>
+                </header>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer & Address</th>
+                            <th>Date</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orders-table-body">
+                        <!-- Dynamic -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Analytics Section -->
+            <div id="section-analytics" class="seller-section" style="display: none;">
+                <header class="page-header">
+                    <div>
+                        <h1>Store <span class="gradient-text">Analytics</span></h1>
+                        <p>View your lifetime total metrics.</p>
+                    </div>
+                </header>
+                <div
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-top: 2rem;">
+                    <div
+                        style="background: var(--surface); border: 1px solid var(--surface-border); padding: 2rem; border-radius: 16px; text-align: center;">
+                        <i class="ri-money-dollar-circle-fill"
+                            style="font-size: 2.5rem; color: var(--success); margin-bottom: 1rem; display: block;"></i>
+                        <h3 style="color: var(--text-muted); font-size: 1rem; margin-bottom: 0.5rem;">Total Revenue</h3>
+                        <div id="metric-revenue" style="font-size: 2rem; font-weight: 700; color: white;">$0.00</div>
+                    </div>
+                    <div
+                        style="background: var(--surface); border: 1px solid var(--surface-border); padding: 2rem; border-radius: 16px; text-align: center;">
+                        <i class="ri-shopping-cart-fill"
+                            style="font-size: 2.5rem; color: var(--primary); margin-bottom: 1rem; display: block;"></i>
+                        <h3 style="color: var(--text-muted); font-size: 1rem; margin-bottom: 0.5rem;">Total Orders</h3>
+                        <div id="metric-orders" style="font-size: 2rem; font-weight: 700; color: white;">0</div>
+                    </div>
+                    <div
+                        style="background: var(--surface); border: 1px solid var(--surface-border); padding: 2rem; border-radius: 16px; text-align: center;">
+                        <i class="ri-box-3-fill"
+                            style="font-size: 2.5rem; color: var(--secondary); margin-bottom: 1rem; display: block;"></i>
+                        <h3 style="color: var(--text-muted); font-size: 1rem; margin-bottom: 0.5rem;">Items Sold</h3>
+                        <div id="metric-items" style="font-size: 2rem; font-weight: 700; color: white;">0</div>
+                    </div>
+                    <div
+                        style="background: var(--surface); border: 1px solid var(--surface-border); padding: 2rem; border-radius: 16px; text-align: center;">
+                        <i class="ri-line-chart-fill"
+                            style="font-size: 2.5rem; color: #10B981; margin-bottom: 1rem; display: block;"></i>
+                        <h3 style="color: var(--text-muted); font-size: 1rem; margin-bottom: 0.5rem;">Net Profit Scale
+                        </h3>
+                        <div id="metric-profit" style="font-size: 2rem; font-weight: 700; color: white;">$0.00</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Section -->
+            <div id="section-profile" class="seller-section" style="display: none;">
+                <header class="page-header">
+                    <div>
+                        <h1>User <span class="gradient-text">Profile</span></h1>
+                        <p>Manage your account photo and business address here.</p>
+                    </div>
+                </header>
+                <div
+                    style="background: var(--surface); padding: 2rem; border-radius: 16px; display: flex; gap: 3rem; max-width: 800px; border: 1px solid var(--surface-border); flex-wrap: wrap;">
+                    <div style="flex: 1; text-align: center; min-width: 200px;">
+                        <div style="width: 150px; height: 150px; border-radius: 50%; background: var(--surface-light); border: 2px dashed var(--primary); margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; cursor: pointer;"
+                            id="profile-img-container">
+                            <img id="profile-img-preview" src=""
+                                style="width: 100%; height: 100%; object-fit: cover; display: none;">
+                            <i class="ri-image-add-line" style="font-size: 2rem; color: var(--text-muted);"
+                                id="profile-img-icon"></i>
+                            <input type="file" id="profile-upload" accept="image/*"
+                                style="opacity: 0; position: absolute; inset: 0; cursor: pointer;">
+                        </div>
+                        <h3 style="font-size: 1.2rem; margin-bottom: 0.5rem;" id="profile-name-display">Seller Name</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Tap image to upload avatar</p>
+                    </div>
+                    <div style="flex: 2; min-width: 300px;">
+                        <div class="form-group" style="margin-bottom: 1.5rem;">
+                            <label style="display:block; margin-bottom: 0.5rem; color: var(--text-muted);">Full
+                                Name</label>
+                            <input type="text" id="profile-name" placeholder="John Doe"
+                                style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid var(--surface-border); background: var(--surface-light); color: var(--text-main);">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 1.5rem;">
+                            <label style="display:block; margin-bottom: 0.5rem; color: var(--text-muted);">Business
+                                Address</label>
+                            <textarea id="profile-address" rows="3" placeholder="123 Commerce St"
+                                style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid var(--surface-border); background: var(--surface-light); color: var(--text-main); font-family: inherit;"></textarea>
+                        </div>
+                        <button class="btn-solid" id="save-profile-btn" style="width: 100%;">Save Profile
+                            Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Section -->
+            <div id="section-settings" class="seller-section" style="display: none;">
+                <header class="page-header">
+                    <div>
+                        <h1>System <span class="gradient-text">Settings</span></h1>
+                        <p>Configure the interface and manage sessions.</p>
+                    </div>
+                </header>
+                <div
+                    style="background: var(--surface); padding: 2rem; border-radius: 16px; border: 1px solid var(--surface-border); max-width: 600px;">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--surface-border); padding-bottom: 1.5rem; margin-bottom: 1.5rem;">
+                        <div>
+                            <h3 style="font-size: 1.1rem; margin-bottom: 0.2rem;"><i class="ri-palette-line"
+                                    style="color: var(--primary); margin-right: 0.5rem;"></i> Light Theme</h3>
+                            <p style="color: var(--text-muted); font-size: 0.9rem;">Toggle between dark and light modes
+                                across the site.</p>
+                        </div>
+                        <label style="position: relative; display: inline-block; width: 50px; height: 28px;">
+                            <input type="checkbox" id="theme-toggle" style="opacity: 0; width: 0; height: 0;">
+                            <span
+                                style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--surface-light); transition: .4s; border-radius: 34px; border: 1px solid var(--primary);">
+                                <span
+                                    style="position: absolute; content: ''; height: 20px; width: 20px; left: 4px; bottom: 3px; background-color: var(--primary); transition: .4s; border-radius: 50%;"
+                                    id="theme-slider"></span>
+                            </span>
+                        </label>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <h3 style="font-size: 1.1rem; margin-bottom: 0.2rem; color: var(--danger);"><i
+                                    class="ri-logout-box-r-line" style="margin-right: 0.5rem;"></i> Logout</h3>
+                            <p style="color: var(--text-muted); font-size: 0.9rem;">End your seller session securely.
+                            </p>
+                        </div>
+                        <button class="btn-outline" id="logout-btn"
+                            style="border-color: var(--danger); color: var(--danger); background: transparent; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-weight:600;">Logout
+                            Now</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Product Modal -->
+    <div class="modal-overlay" id="product-modal">
+        <div class="modal-content">
+            <button class="close-modal" id="close-modal"><i class="ri-close-line"></i></button>
+            <h2 style="margin-bottom: 2rem;" id="modal-title">Upload Product</h2>
+
+            <form id="product-form">
+                <div class="form-group">
+                    <label>Upload Product Image (From Computer)</label>
+                    <div
+                        style="background: var(--surface-light); border: 1px dashed var(--primary); padding: 1rem; border-radius: 12px; text-align: center;">
+                        <input type="file" id="prod-img" accept="image/*" required
+                            style="width: 100%; border: none; background: transparent; padding: 0;">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Product Name</label>
+                    <input type="text" id="prod-name" placeholder="e.g. Leather Bag" required>
+                </div>
+                <div class="form-group">
+                    <label>Price ($)</label>
+                    <input type="number" id="prod-price" placeholder="0.00" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>Stock Quantity</label>
+                    <input type="number" id="prod-stock" placeholder="0" min="0" required>
+                </div>
+                <div style="display: flex; gap: 1rem;">
+                    <div class="form-group" style="flex: 1;">
+                        <label>Category</label>
+                        <input type="text" id="prod-cat" placeholder="Apparel" required>
+                    </div>
+                    <input type="number" id="prod-price" placeholder="0.00" step="0.01" required>
+                </div>
+        </div>
+        <button type="submit" class="btn-solid" style="width: 100%;">Save Product</button>
+        </form>
+    </div>
+    </div>
+
+    <!-- Script that handles the global logic simulation -->
+    <script src="app.js"></script>
+</body>
+
+</html>
